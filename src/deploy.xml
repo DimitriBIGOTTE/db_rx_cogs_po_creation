@@ -1,0 +1,5 @@
+<deploy>
+  <files>
+    <path>~/FileCabinet/SuiteScripts/db_mr_create_PO_VRX.js</path>
+  </files>
+</deploy>
