@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="7503018f-5830-45b9-a20e-a507bc37186d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/db_rx_cogs_po_creation.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Objects/customscript_db_mr_rx_po_creation.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/suitecloud.config.js" afterDir="false" />
+    <list default="true" id="7503018f-5830-45b9-a20e-a507bc37186d" name="Changes" comment="Initial Push">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/deploy.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/deploy.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +20,14 @@
   <component name="Git.Settings">
     <option name="INCOMING_COMMITS_CHECK_STRATEGY" value="FETCH" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SWAP_SIDES_IN_COMPARE_BRANCHES" value="true" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "DimitriBIGOTTE"
+  }
+}]]></component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/DimitriBIGOTTE/db_rx_cogs_po_creation.git",
@@ -55,14 +56,17 @@
     "git.auto.fetch.suggestion.counter": "1",
     "javascript.preferred.runtime.type.id": "node",
     "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.jshint": ""
+    "node.js.selected.package.jshint": "",
+    "nodejs_interpreter_path": "C:/Users/dimitri.bigotte/AppData/Roaming/JetBrains/WebStorm2026.2/node/versions/26.15.1/node",
+    "nodejs_package_manager_path": "npm"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\dimitri.bigotte\WebstormProjects\db_rx_cogs_po_creation\src" />
+      <recent name="C:\Users\dimitri.bigotte\WebstormProjects\db_rx_cogs_po_creation" />
       <recent name="C:\Users\dimitri.bigotte\WebstormProjects\db_rx_cogs_po_creation\src\Objects" />
       <recent name="C:\Users\dimitri.bigotte\WebstormProjects\db_rx_cogs_po_creation\src\FileCabinet\SuiteScripts\db_rx_cogs_po_creation" />
-      <recent name="C:\Users\dimitri.bigotte\WebstormProjects\db_rx_cogs_po_creation" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -79,11 +83,55 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798713580235</updated>
-      <workItem from="1798713581243" duration="829000" />
+      <workItem from="1798713581243" duration="2404000" />
     </task>
+    <task id="LOCAL-00001" summary="Initial Push">
+      <option name="closed" value="true" />
+      <created>1798714425614</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798714425614</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Initial Push">
+      <option name="closed" value="true" />
+      <created>1798714436525</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1798714436525</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial Push" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial Push" />
   </component>
 </project>
