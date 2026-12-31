@@ -9,12 +9,13 @@
  * @NApiVersion 2.1
  * @NScriptType MapReduceScript
  */
-define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
+define(['N/currency', 'N/record', 'N/runtime', 'N/search'], (currency, record, runtime, search) => {
 
     const PARAMS = {
         SEARCH: 'custscript_mr_ss_pro_vrx_id',
         VENDOR: 'custscript_mr_vendor_pro_vrx_id',
         RX_KIT_AMOUNT: 'custscript_mr_rx_cogs_rxkit_amount',
+        SEMI_RIMLESS_AMOUNT: 'custscript_mr_rx_cogs_semirim_amount',
         FORCED_LOCATION: 'custscript_mr_rx_cogs_force_location'
     };
 
@@ -23,6 +24,8 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
     const VENDOR_SHIP_COUNTRY_ID = '105';
     const RX_ITEM_TYPE = {FRAME: '1', LENS: '2'};
     const RX_KIT_CODE_YES = '1';
+    const IZY_SUBTYPE_SEMI_RIMLESS = '2'; // semi-cerclée
+    const SURCHARGE_CURRENCY = 'EUR'; // devise des paramètres RX_KIT_AMOUNT et SEMI_RIMLESS_AMOUNT
 
     const MAPPING = {
         TYPE: 'customrecord_rx_subsidiary_mapping',
@@ -132,7 +135,9 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
         const landedCostTemplateId = findLandedCostTemplate(po, currencyName, shippingCountryId, lens);
 
         // Lignes
-        const rxKitAmount = getRxKitAmount(soId);
+        const rxKitAmount = convertToPoCurrency(getRxKitAmount(soId), SURCHARGE_CURRENCY, po);
+        const semiRimlessAmount = convertToPoCurrency(getSemiRimlessAmount(soId), SURCHARGE_CURRENCY, po);
+        const lensSurcharge = rxKitAmount + semiRimlessAmount;
         itemRows.forEach((row) => {
             const itemId = row.item.value;
             const price = getVendorPrice(
@@ -142,11 +147,11 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
                 throw new Error(`Missing price on item ${row.item.text} (Id :${itemId}) for supplier id ${vendorId}`
                     + ` and subsidiary id ${mapping.subsidiary} (${currencyName}) when try to create PO from SO id ${soId}`);
             }
-            addPoLine(po, row, {price, rxKitAmount, landedCostTemplateId, target});
+            addPoLine(po, row, {price, lensSurcharge, landedCostTemplateId, target});
         });
 
         state.poId = po.save();
-        log.audit('PO créé', {soId, poId: state.poId, rxKitAmount});
+        log.audit('PO créé', {soId, poId: state.poId, rxKitAmount, semiRimlessAmount});
 
         // Lien retour SO -> PO
         record.submitFields({
@@ -184,7 +189,7 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
         return po;
     };
 
-    const addPoLine = (po, row, {price, rxKitAmount, landedCostTemplateId, target}) => {
+    const addPoLine = (po, row, {price, lensSurcharge, landedCostTemplateId, target}) => {
         const set = (fieldId, value) => po.setCurrentSublistValue({sublistId: 'item', fieldId, value});
         const rxLabCode = row['custitem_bb_rx_lab_item_code.item'].value;
 
@@ -196,7 +201,7 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
         if (row['custitem_bb_rx_item_type.item'].value === RX_ITEM_TYPE.LENS) {
             set('custcol_scm_costcat_profile', landedCostTemplateId);
             set('custcol_scm_track_landed_cost', true);
-            set('rate', price + rxKitAmount);
+            set('rate', price + lensSurcharge);
         }
 
         set('targetsubsidiary', target.subsidiary);
@@ -333,23 +338,44 @@ define(['N/record', 'N/runtime', 'N/search'], (record, runtime, search) => {
         return templateId;
     };
 
-    // Supplément ajouté au prix des verres si la monture du SO est un RX Kit
-    const getRxKitAmount = (soId) => {
-        const hasRxKit = hasResults({
+    // Suppléments ajoutés au prix de chaque verre selon la monture du SO (cumulables)
+    const getRxKitAmount = (soId) =>
+        getFrameSurcharge(soId, ['item.custitem_bb_rx_kit_code', 'anyof', RX_KIT_CODE_YES], PARAMS.RX_KIT_AMOUNT);
+
+    const getSemiRimlessAmount = (soId) =>
+        getFrameSurcharge(soId, ['item.custitem_bb_izy_subtype', 'anyof', IZY_SUBTYPE_SEMI_RIMLESS], PARAMS.SEMI_RIMLESS_AMOUNT);
+
+    // Conversion dans la devise du PO, au taux NetSuite de la date du PO, arrondie à 2 décimales
+    const convertToPoCurrency = (amount, source, po) => {
+        if (!amount) return 0;
+
+        const target = po.getValue({fieldId: 'currency'});
+        const rate = Number(currency.exchangeRate({source, target, date: po.getValue({fieldId: 'trandate'})}));
+        if (!(rate > 0)) {
+            throw new Error(`Taux de change introuvable de ${source} vers ${po.getText({fieldId: 'currency'})}`);
+        }
+        return Math.round(amount * rate * 100) / 100;
+    };
+
+    // Montant du paramètre si une monture du SO répond au critère, 0 sinon
+    const getFrameSurcharge = (soId, frameFilter, amountParam) => {
+        const hasMatchingFrame = hasResults({
             type: search.Type.TRANSACTION,
             filters: [
                 ['internalid', 'anyof', soId],
                 'AND', ['item.custitem_bb_rx_item_type', 'anyof', RX_ITEM_TYPE.FRAME],
                 'AND', ['item.type', 'anyof', 'InvtPart'],
-                'AND', ['item.custitem_bb_rx_kit_code', 'anyof', RX_KIT_CODE_YES]
+                'AND', frameFilter
             ],
             columns: ['item']
         });
-        if (!hasRxKit) return 0;
+        if (!hasMatchingFrame) return 0;
 
-        const amount = Number(getParam(PARAMS.RX_KIT_AMOUNT));
-        if (Number.isNaN(amount)) {
-            throw new Error(`Montant RX Kit invalide dans le paramètre ${PARAMS.RX_KIT_AMOUNT}`);
+        // Un paramètre vide bloque le SO plutôt que de créer un PO sous-évalué (saisir 0 si aucun surcoût)
+        const rawAmount = getParam(amountParam);
+        const amount = Number(rawAmount);
+        if (rawAmount === null || rawAmount === '' || Number.isNaN(amount)) {
+            throw new Error(`Montant vide ou invalide dans le paramètre ${amountParam} : ${rawAmount ?? ''}`);
         }
         return amount;
     };

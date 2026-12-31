@@ -91,6 +91,34 @@
       <setting></setting>
       <storevalue>T</storevalue>
     </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_mr_rx_cogs_semirim_amount">
+      <accesslevel>2</accesslevel>
+      <aidescription></aidescription>
+      <applyformatting>T</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultselection></defaultselection>
+      <defaultvalue></defaultvalue>
+      <description></description>
+      <displayheight></displayheight>
+      <displaytype>NORMAL</displaytype>
+      <displaywidth></displaywidth>
+      <dynamicdefault></dynamicdefault>
+      <fieldtype>FLOAT</fieldtype>
+      <help></help>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>RX COGS - Semi-rimless amount</label>
+      <linktext></linktext>
+      <maxlength></maxlength>
+      <maxvalue></maxvalue>
+      <minvalue></minvalue>
+      <onparentdelete></onparentdelete>
+      <searchlevel>2</searchlevel>
+      <selectrecordtype></selectrecordtype>
+      <setting></setting>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
     <scriptcustomfield scriptid="custscript_mr_rx_cogs_force_location">
       <accesslevel>2</accesslevel>
       <aidescription></aidescription>
@@ -126,6 +154,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -149,6 +178,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbf_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -172,6 +202,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbuk_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -195,6 +226,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbuk_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -218,6 +250,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -241,6 +274,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto_2]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
@@ -263,6 +297,7 @@
       <concurrencylimit>1</concurrencylimit>
       <custscript_mr_rx_cogs_force_location></custscript_mr_rx_cogs_force_location>
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
+      <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbf_auto]</custscript_mr_ss_pro_vrx_id>
       <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
