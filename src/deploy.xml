@@ -2,4 +2,7 @@
   <files>
     <path>~/FileCabinet/SuiteScripts/db_rx_cogs_po_creation/db_mr_create_PO_VRX.js</path>
   </files>
+  <objects>
+    <path>~/Objects/*</path>
+  </objects>
 </deploy>
