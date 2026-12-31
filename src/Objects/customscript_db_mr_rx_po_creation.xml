@@ -156,7 +156,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>30296</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -180,7 +180,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbf_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>30296</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -204,7 +204,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbuk_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>446376</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -228,7 +228,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbuk_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>446376</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -252,7 +252,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>30296</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -276,7 +276,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bps_auto_2]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>30296</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>DEBUG</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
@@ -299,7 +299,7 @@
       <custscript_mr_rx_cogs_rxkit_amount>1.16</custscript_mr_rx_cogs_rxkit_amount>
       <custscript_mr_rx_cogs_semirim_amount>2.07</custscript_mr_rx_cogs_semirim_amount>
       <custscript_mr_ss_pro_vrx_id>[scriptid=customsearch_rx_cogs_po_bbf_auto]</custscript_mr_ss_pro_vrx_id>
-      <custscript_mr_vendor_pro_vrx_id>[ACCOUNT_SPECIFIC_VALUE]</custscript_mr_vendor_pro_vrx_id>
+      <custscript_mr_vendor_pro_vrx_id>30296</custscript_mr_vendor_pro_vrx_id>
       <isdeployed>T</isdeployed>
       <loglevel>ERROR</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>
