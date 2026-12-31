@@ -5,5 +5,11 @@
     <features>
       <feature required="true">SERVERSIDESCRIPTING</feature>
     </features>
+    <objects>
+      <object>customsearch_rx_cogs_po_bbf_auto</object>
+      <object>customsearch_rx_cogs_po_bbuk_auto</object>
+      <object>customsearch_rx_cogs_po_bps_auto</object>
+      <object>customsearch_rx_cogs_po_bps_auto_2</object>
+    </objects>
   </dependencies>
 </manifest>
